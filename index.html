@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCR3U Chapter 4 – Exponential Functions</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --card: #18181f;
+  --border: #2a2a3a;
+  --accent: #7c5cfc;
+  --accent2: #fc5c7d;
+  --accent3: #5cfcb0;
+  --text: #e8e8f0;
+  --muted: #7878a0;
+  --gold: #ffd060;
+  --radius: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* === HEADER === */
+header {
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a0f2e 50%, #0f1a1a 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 20px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% -10%, rgba(124,92,252,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent3);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+h1 {
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #7c5cfc, #fc5c7d, #ffd060);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+.subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* === NAV TABS === */
+nav {
+  display: flex;
+  gap: 4px;
+  padding: 12px 12px 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+nav::-webkit-scrollbar { height: 2px; }
+nav::-webkit-scrollbar-track { background: transparent; }
+nav::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+.tab-btn {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.tab-btn:hover { color: var(--text); background: rgba(124,92,252,0.1); }
+.tab-btn.active {
+  background: var(--card);
+  border-color: var(--border);
+  border-bottom-color: var(--card);
+  color: var(--accent);
+}
+
+/* === PANELS === */
+.panel { display: none; padding: 16px 12px 40px; max-width: 900px; margin: 0 auto; }
+.panel.active { display: block; }
+
+/* === SECTION CARDS === */
+.section-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.section-card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-card h2 .badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  background: rgba(124,92,252,0.2);
+  border: 1px solid rgba(124,92,252,0.4);
+  padding: 2px 7px;
+  border-radius: 20px;
+  color: var(--accent);
+}
+.section-card h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent2);
+  margin: 14px 0 6px;
+}
+.section-card p, .section-card li {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text);
+  line-height: 1.7;
+  opacity: 0.9;
+}
+.section-card ul { padding-left: 18px; }
+.section-card li { margin-bottom: 4px; }
+.rule-box {
+  background: rgba(124,92,252,0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+.rule-box .rule-title {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent3);
+  margin-bottom: 6px;
+  display: block;
+}
+.math {
+  font-family: 'Space Mono', monospace;
+  background: rgba(255,208,96,0.08);
+  border: 1px solid rgba(255,208,96,0.2);
+  border-radius: 6px;
+  padding: 2px 6px;
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+.example-block {
+  background: rgba(92,252,176,0.05);
+  border: 1px solid rgba(92,252,176,0.15);
+  border-radius: 8px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.example-block .ex-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent3);
+  margin-bottom: 8px;
+  display: block;
+  font-family: 'Space Mono', monospace;
+}
+.example-block p { font-size: 0.78rem; }
+.step { margin: 6px 0; padding-left: 12px; border-left: 2px solid var(--border); }
+
+/* === COLLAPSIBLE === */
+.collapsible-btn {
+  width: 100%;
+  background: rgba(124,92,252,0.1);
+  border: 1px solid rgba(124,92,252,0.2);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  margin-top: 8px;
+  transition: background 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.collapsible-btn:hover { background: rgba(124,92,252,0.2); }
+.collapsible-content {
+  display: none;
+  padding: 12px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 0 0 8px 8px;
+  margin-top: -4px;
+}
+.collapsible-content.open { display: block; }
+
+/* === FLASHCARDS === */
+.fc-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fc-counter {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.fc-filter {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: rgba(124,92,252,0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.flashcard {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+  margin-bottom: 16px;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backface-visibility: hidden;
+  border-radius: 16px;
+}
+.fc-front {
+  background: linear-gradient(135deg, var(--card), #1e1e2e);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.fc-back {
+  background: linear-gradient(135deg, #0f1a2e, #1a0f2e);
+  border: 1px solid rgba(124,92,252,0.3);
+  border-radius: 16px;
+  transform: rotateY(180deg);
+}
+.fc-topic {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-family: 'Space Mono', monospace;
+}
+.fc-question {
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.5;
+}
+.fc-answer {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--accent3);
+  line-height: 1.7;
+}
+.fc-hint {
+  font-size: 0.65rem;
+  color: var(--muted);
+  position: absolute;
+  bottom: 12px;
+  font-family: 'Space Mono', monospace;
+}
+.fc-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:hover { background: rgba(124,92,252,0.15); border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: #6a4ae0; }
+.btn.danger { border-color: var(--accent2); color: var(--accent2); }
+.btn.danger:hover { background: rgba(252,92,125,0.1); }
+.btn.success { border-color: var(--accent3); color: var(--accent3); }
+.btn.success:hover { background: rgba(92,252,176,0.1); }
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+/* === HOMEWORK === */
+.hw-section {
+  margin-bottom: 20px;
+}
+.hw-section h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-family: 'Space Mono', monospace;
+  padding: 6px 10px;
+  background: rgba(255,208,96,0.07);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+}
+.hw-q {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.hw-q .q-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.hw-q .q-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.hw-q .solution {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  background: rgba(92,252,176,0.06);
+  border: 1px solid rgba(92,252,176,0.15);
+  border-radius: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--accent3);
+}
+.hw-q .solution.show { display: block; }
+.show-btn {
+  background: none;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.show-btn:hover { background: rgba(124,92,252,0.15); }
+
+/* === QUIZ === */
+.quiz-q {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.quiz-q .q-num {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 8px;
+}
+.quiz-q .q-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.quiz-opt {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+.quiz-opt:hover:not(:disabled) { background: rgba(124,92,252,0.1); border-color: var(--accent); }
+.quiz-opt.correct { background: rgba(92,252,176,0.15); border-color: var(--accent3); color: var(--accent3); }
+.quiz-opt.wrong { background: rgba(252,92,125,0.15); border-color: var(--accent2); color: var(--accent2); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-explanation {
+  display: none;
+  margin-top: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--gold);
+  line-height: 1.6;
+  padding: 10px;
+  background: rgba(255,208,96,0.06);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+}
+.quiz-explanation.show { display: block; }
+.quiz-score {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.score-num {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent3), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.score-label { font-size: 0.8rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+/* === CHEAT SHEET === */
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.cheat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.cheat-card h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.cheat-card p, .cheat-card li {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.8;
+  color: var(--text);
+  opacity: 0.9;
+}
+.cheat-card ul { padding-left: 14px; }
+.highlight { color: var(--gold); }
+.highlight2 { color: var(--accent3); }
+.highlight3 { color: var(--accent2); }
+
+@media (max-width: 480px) {
+  .quiz-options { grid-template-columns: 1fr; }
+  .cheat-grid { grid-template-columns: 1fr; }
+  .fc-question { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">MCR3U · Chapter 4 · Grade 11 Math</div>
+  <h1>Exponential Functions</h1>
+  <div class="subtitle">// Study App — 4.2 through 4.7 · Sections, Flashcards, Homework, Quiz //</div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="showTab('study')">📚 Study Guide</button>
+  <button class="tab-btn" onclick="showTab('flashcards')">🃏 Flashcards</button>
+  <button class="tab-btn" onclick="showTab('homework')">📝 Homework</button>
+  <button class="tab-btn" onclick="showTab('quiz')">⚡ Practice Quiz</button>
+  <button class="tab-btn" onclick="showTab('cheat')">📋 Cheat Sheet</button>
+</nav>
+
+<!-- ============================================================ STUDY GUIDE -->
+<div id="panel-study" class="panel active">
+
+  <div class="section-card">
+    <h2>4.2 <span class="badge">Integer Exponents</span></h2>
+    <div class="rule-box">
+      <span class="rule-title">Core Laws</span>
+      b⁻ⁿ = 1/bⁿ  (b ≠ 0)<br>
+      (a/b)⁻ⁿ = (b/a)ⁿ<br>
+      b⁰ = 1  (b ≠ 0)<br>
+      bᵐ · bⁿ = bᵐ⁺ⁿ  [multiply → add]<br>
+      bᵐ ÷ bⁿ = bᵐ⁻ⁿ  [divide → subtract]<br>
+      (bᵐ)ⁿ = bᵐⁿ    [power of power → multiply]
+    </div>
+    <h3>Example 1 – Zero Exponent via Quotient Rule</h3>
+    <div class="example-block">
+      <span class="ex-label">Show 10⁰ = 1</span>
+      <p class="step">10³ ÷ 10³ = 10³⁻³ = 10⁰   (quotient rule)</p>
+      <p class="step">But also: 1000 ÷ 1000 = 1</p>
+      <p class="step">∴ 10⁰ = 1 ✓</p>
+    </div>
+    <h3>Example 2 – Integer Base Negative Exponents</h3>
+    <div class="example-block">
+      <span class="ex-label">Evaluate</span>
+      <p class="step">a) 5⁻³ = 1/5³ = 1/125</p>
+      <p class="step">b) (−4)⁻² = 1/(−4)² = 1/16</p>
+      <p class="step">c) −3⁻⁴ = −(1/3⁴) = −1/81   [neg. sign stays outside]</p>
+    </div>
+    <h3>Example 3 – Fractional Base</h3>
+    <div class="example-block">
+      <span class="ex-label">Evaluate (2/3)⁻³</span>
+      <p class="step">(2/3)⁻³ = (3/2)³ = 27/8</p>
+    </div>
+    <h3>Example 4 – Combined Expression</h3>
+    <div class="example-block">
+      <span class="ex-label">Simplify (3⁵ · x⁻²) / (3⁻³)⁻²</span>
+      <p class="step">Denominator: (3⁻³)⁻² = 3⁶</p>
+      <p class="step">= (3⁵ · x⁻²) / 3⁶</p>
+      <p class="step">= 3⁵⁻⁶ · x⁻² = 3⁻¹ · x⁻² = 1/(3x²)</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>4.3 <span class="badge">Rational Exponents</span></h2>
+    <div class="rule-box">
+      <span class="rule-title">Core Rules</span>
+      b^(1/n) = ⁿ√b  (nth root)<br>
+      b^(m/n) = ⁿ√(bᵐ)  or  (ⁿ√b)ᵐ<br>
+      All integer exponent laws still apply.<br>
+      ⚠ Even roots of negatives → no real solution.<br>
+      ✓ Odd roots of negatives → real &amp; negative.
+    </div>
+    <h3>Example 1 – Radical Notation</h3>
+    <div class="example-block">
+      <span class="ex-label">Express &amp; Evaluate</span>
+      <p class="step">a) 49^(−1/2) = 1/√49 = 1/7</p>
+      <p class="step">b) (−8)^(1/3) = ∛(−8) = −2  [odd root, OK with negative]</p>
+      <p class="step">c) 10000^(1/4) = ⁴√10000 = 10  [since 10⁴ = 10000]</p>
+    </div>
+    <h3>Example 2 – m/n Exponents</h3>
+    <div class="example-block">
+      <span class="ex-label">Evaluate</span>
+      <p class="step">a) 27^(2/3) = (∛27)² = 3² = 9</p>
+      <p class="step">b) (−27)^(4/3) = (∛(−27))⁴ = (−3)⁴ = 81</p>
+      <p class="step">c) 16^(−0.75) = 16^(−3/4) = 1/(⁴√16)³ = 1/2³ = 1/8</p>
+    </div>
+    <h3>Example 3 – Same Base, Single Power</h3>
+    <div class="example-block">
+      <span class="ex-label">Simplify 8^(5/6) · 8^(5/3)</span>
+      <p class="step">= 8^(5/6 + 10/6) = 8^(15/6) = 8^(5/2)</p>
+      <p class="step">= (√8)⁵ = (2√2)⁵ = 2⁵ · (√2)⁵ = 32 · 4√2 = 128√2</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>4.4 <span class="badge">Simplifying Algebraic Expressions</span></h2>
+    <div class="rule-box">
+      <span class="rule-title">Strategy</span>
+      Apply exponent laws to variable expressions exactly as with numbers.<br>
+      Simplify BEFORE substituting to reduce calculation errors.
+    </div>
+    <h3>Example 1 – Simplify with Negative Exponents</h3>
+    <div class="example-block">
+      <span class="ex-label">Simplify (2x⁻³y²)³ / (x³y⁻⁴)²</span>
+      <p class="step">Numerator: 2³ · x⁻⁹ · y⁶ = 8x⁻⁹y⁶</p>
+      <p class="step">Denominator: x⁶ · y⁻⁸</p>
+      <p class="step">= 8x⁻⁹y⁶ / x⁶y⁻⁸ = 8x⁻¹⁵y¹⁴ = 8y¹⁴/x¹⁵</p>
+    </div>
+    <h3>Example 2 – Variable Exponents</h3>
+    <div class="example-block">
+      <span class="ex-label">Evaluate (x^(2n+1)·x^(3n−1)) / x^(2n−5) for x=−3, n=2</span>
+      <p class="step">Simplify: x^[(2n+1)+(3n−1)−(2n−5)] = x^[3n+5]</p>
+      <p class="step">Sub n=2: x^11; sub x=−3: (−3)^11 = −177147</p>
+    </div>
+    <h3>Example 3a – Mixed Rational/Radical</h3>
+    <div class="example-block">
+      <span class="ex-label">Simplify (27a⁻³b¹²)^(1/3) / (16a⁻⁸b¹²)^(1/2)</span>
+      <p class="step">Num: 27^(1/3) · a⁻¹ · b⁴ = 3a⁻¹b⁴</p>
+      <p class="step">Den: 16^(1/2) · a⁻⁴ · b⁶ = 4a⁻⁴b⁶</p>
+      <p class="step">= 3a⁻¹b⁴ / 4a⁻⁴b⁶ = (3/4) · a³ · b⁻² = 3a³/(4b²)</p>
+    </div>
+    <h3>Example 3b – Nested Radicals</h3>
+    <div class="example-block">
+      <span class="ex-label">Simplify (⁵√x⁸ / √x³)³</span>
+      <p class="step">= (x^(8/5) / x^(3/2))³ = (x^(8/5 − 3/2))³</p>
+      <p class="step">= (x^(16/10 − 15/10))³ = (x^(1/10))³ = x^(3/10)</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>4.5 <span class="badge">Properties of Exponential Functions</span></h2>
+    <div class="rule-box">
+      <span class="rule-title">First Differences</span>
+      Linear: constant first differences<br>
+      Quadratic: constant SECOND differences<br>
+      Exponential: first differences multiply by constant ratio
+    </div>
+    <h3>Properties of f(x) = bˣ</h3>
+    <ul>
+      <li><b>Growth</b> when b &gt; 1 (curve rises left→right)</li>
+      <li><b>Decay</b> when 0 &lt; b &lt; 1 (curve falls left→right)</li>
+      <li>Domain: {x ∈ ℝ}</li>
+      <li>Range: {y ∈ ℝ | y &gt; 0}</li>
+      <li>Horizontal asymptote: y = 0</li>
+      <li>y-intercept: always (0,1)</li>
+      <li>Larger b → faster growth; smaller b (close to 0) → faster decay</li>
+    </ul>
+    <h3>Example 1 – Identifying Function Type</h3>
+    <div class="example-block">
+      <span class="ex-label">Table a): x=−4→1, y=5,8,13,20,29,40</span>
+      <p class="step">First differences: 3, 5, 7, 9, 11 → NOT constant</p>
+      <p class="step">Second differences: 2, 2, 2, 2 → CONSTANT → QUADRATIC</p>
+    </div>
+    <div class="example-block">
+      <span class="ex-label">Table c): x=−2,0,2,4,6,8, y=−2.75,−2,1,13,61,253</span>
+      <p class="step">At x=0→2: Δy = 3; x=2→4: Δy = 12; x=4→6: Δy = 48</p>
+      <p class="step">Ratio: 12/3 = 4, 48/12 = 4 → constant ratio → EXPONENTIAL</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>4.6 <span class="badge">Transformations</span></h2>
+    <div class="rule-box">
+      <span class="rule-title">General Form: g(x) = a · b^[k(x−d)] + c</span>
+      |a| &gt; 1 → vertical stretch by |a|; 0 &lt; |a| &lt; 1 → vertical compression<br>
+      a &lt; 0 → reflect in x-axis<br>
+      |k| &gt; 1 → horizontal compression by 1/|k|; 0 &lt; |k| &lt; 1 → horizontal stretch<br>
+      k &lt; 0 → reflect in y-axis<br>
+      d &gt; 0 → shift RIGHT d units; d &lt; 0 → shift LEFT<br>
+      c &gt; 0 → shift UP c units; c &lt; 0 → shift DOWN<br>
+      Asymptote: y = c<br>
+      Domain: always {x ∈ ℝ}<br>
+      Range: y &gt; c if above asymptote; y &lt; c if below (a &lt; 0)
+    </div>
+    <h3>Example 1 – f(x) = −2(3)^(x−4)</h3>
+    <div class="example-block">
+      <span class="ex-label">Identify transformations &amp; state D &amp; R</span>
+      <p class="step">a = −2: vertical stretch ×2, reflect in x-axis</p>
+      <p class="step">b = 3, k = 1: no horizontal change</p>
+      <p class="step">d = 4: shift right 4 units</p>
+      <p class="step">c = 0: asymptote y = 0</p>
+      <p class="step">Domain: {x ∈ ℝ}; Range: {y ∈ ℝ | y &lt; 0} [reflected below]</p>
+    </div>
+    <h3>Example 2 – f(x) = 4^(−2x−4) + 3</h3>
+    <div class="example-block">
+      <span class="ex-label">Factor exponent: −2x−4 = −2(x+2)</span>
+      <p class="step">k = −2: horiz. compression ×(1/2), reflect in y-axis</p>
+      <p class="step">d = −2: shift LEFT 2 units</p>
+      <p class="step">c = 3: shift UP 3; asymptote y = 3</p>
+      <p class="step">Range: {y ∈ ℝ | y &gt; 3}; Domain: {x ∈ ℝ}</p>
+    </div>
+    <h3>Example 3 – Write Equation from Description</h3>
+    <div class="example-block">
+      <span class="ex-label">Base 2, vert. stretch 1.5, reflect y-axis, asymptote y=2, y-int=(0,3.5)</span>
+      <p class="step">General form: f(x) = 1.5 · 2^(−x) + 2</p>
+      <p class="step">Check y-intercept: f(0) = 1.5·2⁰ + 2 = 1.5 + 2 = 3.5 ✓</p>
+      <p class="step">Domain: {x ∈ ℝ}; Range: {y ∈ ℝ | y &gt; 2}</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2>4.7 <span class="badge">Applications</span></h2>
+    <div class="rule-box">
+      <span class="rule-title">Model: f(x) = a · bˣ</span>
+      f(x) = final amount  |  a = initial amount<br>
+      Growth: b = 1 + growth rate<br>
+      Decay:  b = 1 − decay rate<br>
+      x = number of periods<br><br>
+      Half-life: A(t) = A₀ · (1/2)^(t/half-life)<br>
+      Doubling: A(t) = A₀ · 2^(t/doubling period)
+    </div>
+    <h3>Example 1 – Radioactive Decay (Given Equation)</h3>
+    <div class="example-block">
+      <span class="ex-label">M(t) = 200(1/2)^(t/138), t in days</span>
+      <p class="step">a) t = 5 years = 1825 days</p>
+      <p class="step">M(1825) = 200(0.5)^(1825/138) = 200(0.5)^13.26 ≈ 200(0.0001) ≈ 0.0203 g</p>
+      <p class="step">b) Set 200(1/2)^(t/138) = 110</p>
+      <p class="step">(1/2)^(t/138) = 0.55</p>
+      <p class="step">Try t/138 = 0.862 → t ≈ 119 days</p>
+    </div>
+    <h3>Example 2 – Car Depreciation (Create Equation)</h3>
+    <div class="example-block">
+      <span class="ex-label">$24 000, loses 18%/year, find value after 30 months</span>
+      <p class="step">b = 1 − 0.18 = 0.82 per year</p>
+      <p class="step">30 months = 2.5 years</p>
+      <p class="step">V(t) = 24000(0.82)^t</p>
+      <p class="step">V(2.5) = 24000(0.82)^2.5 = 24000 × 0.6087 ≈ $14 609</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================ FLASHCARDS -->
+<div id="panel-flashcards" class="panel">
+  <div class="fc-controls">
+    <div class="fc-counter">Card <span id="fc-cur">1</span> of <span id="fc-total">1</span></div>
+    <div class="fc-filter" id="fc-filter">
+      <button class="filter-btn active" onclick="filterFC('all',this)">All</button>
+      <button class="filter-btn" onclick="filterFC('4.2',this)">4.2</button>
+      <button class="filter-btn" onclick="filterFC('4.3',this)">4.3</button>
+      <button class="filter-btn" onclick="filterFC('4.4',this)">4.4</button>
+      <button class="filter-btn" onclick="filterFC('4.5',this)">4.5</button>
+      <button class="filter-btn" onclick="filterFC('4.6',this)">4.6</button>
+      <button class="filter-btn" onclick="filterFC('4.7',this)">4.7</button>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="fc-progress" style="width:0%"></div></div>
+  <div class="flashcard" id="flashcard" onclick="flipCard()">
+    <div class="fc-face fc-front">
+      <div class="fc-topic" id="fc-topic"></div>
+      <div class="fc-question" id="fc-question"></div>
+      <div class="fc-hint">Tap to reveal answer</div>
+    </div>
+    <div class="fc-face fc-back">
+      <div class="fc-topic" id="fc-topic-b"></div>
+      <div class="fc-answer" id="fc-answer"></div>
+      <div class="fc-hint">Tap to flip back</div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button class="btn" onclick="prevCard()">← Prev</button>
+    <button class="btn primary" onclick="shuffleCards()">Shuffle</button>
+    <button class="btn" onclick="nextCard()">Next →</button>
+  </div>
+</div>
+
+<!-- ============================================================ HOMEWORK -->
+<div id="panel-homework" class="panel">
+
+  <div class="hw-section">
+    <h3>§4.2 — p.221 Integer Exponents</h3>
+
+    <div class="hw-q">
+      <div class="q-label">p.221 #4a</div>
+      <div class="q-text">Evaluate: 4⁻³</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">4⁻³ = 1/4³ = 1/64</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #4d</div>
+      <div class="q-text">Evaluate: (−2)⁻⁵</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">(−2)⁻⁵ = 1/(−2)⁵ = 1/(−32) = −1/32</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #5b</div>
+      <div class="q-text">Evaluate: (3/4)⁻²</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">(3/4)⁻² = (4/3)² = 16/9</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #5d</div>
+      <div class="q-text">Evaluate: (−2/5)⁻³</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">(−2/5)⁻³ = (−5/2)³ = −125/8</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #6a</div>
+      <div class="q-text">Simplify: x⁻⁴ · x⁷</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">x⁻⁴ · x⁷ = x^(−4+7) = x³</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #6d</div>
+      <div class="q-text">Simplify: (a⁻²b³)⁻²</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">(a⁻²b³)⁻² = a⁴ · b⁻⁶ = a⁴/b⁶</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #7a</div>
+      <div class="q-text">Simplify: (2⁻¹ · 3²)⁻²</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= 2² · 3⁻⁴ = 4/81</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #8a</div>
+      <div class="q-text">Simplify and write with positive exponents: (x²y⁻³)⁻² / (x⁻¹y²)³</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Num: x⁻⁴y⁶  |  Den: x⁻³y⁶
+= x⁻⁴y⁶ / x⁻³y⁶ = x⁻⁴⁺³ · y⁰ = x⁻¹ = 1/x</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #11a</div>
+      <div class="q-text">Show why (−1)^even = 1 and (−1)^odd = −1</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Even power: pairs of (−1)(−1) always give +1, e.g. (−1)⁴ = [(−1)²]² = 1² = 1
+Odd power: one extra −1 factor remains, e.g. (−1)³ = (−1)² · (−1) = 1·(−1) = −1</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #12</div>
+      <div class="q-text">Evaluate: 2⁻¹ + 3⁻¹</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= 1/2 + 1/3 = 3/6 + 2/6 = 5/6</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #13a</div>
+      <div class="q-text">Simplify: (3x⁻²y)³ / (x²y⁻¹)²</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Num: 27x⁻⁶y³  |  Den: x⁴y⁻²
+= 27x⁻¹⁰y⁵ = 27y⁵/x¹⁰</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.221 #13d</div>
+      <div class="q-text">Simplify: (a⁻¹b²)⁻³ · (a²b⁻³)²</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= a³b⁻⁶ · a⁴b⁻⁶ = a⁷b⁻¹² = a⁷/b¹²</div>
+    </div>
+  </div>
+
+  <div class="hw-section">
+    <h3>§4.3 — p.229 Rational Exponents</h3>
+    <div class="hw-q">
+      <div class="q-label">p.229 #1a</div>
+      <div class="q-text">Evaluate: 64^(1/2)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">64^(1/2) = √64 = 8</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #1d</div>
+      <div class="q-text">Evaluate: (−125)^(1/3)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">(−125)^(1/3) = ∛(−125) = −5  [odd root → negative OK]</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #2a</div>
+      <div class="q-text">Evaluate: 32^(2/5)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">32^(2/5) = (⁵√32)² = 2² = 4</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #2d</div>
+      <div class="q-text">Evaluate: 81^(−3/4)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">81^(−3/4) = 1/(⁴√81)³ = 1/3³ = 1/27</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #3a</div>
+      <div class="q-text">Write in radical form: x^(3/4)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">x^(3/4) = ⁴√(x³)</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #4a</div>
+      <div class="q-text">Evaluate: (8/27)^(2/3)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">(8/27)^(2/3) = (∛(8/27))² = (2/3)² = 4/9</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #4d</div>
+      <div class="q-text">Evaluate: (−32)^(3/5)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">(−32)^(3/5) = (⁵√(−32))³ = (−2)³ = −8</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #5a</div>
+      <div class="q-text">Simplify: x^(1/2) · x^(3/2)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= x^(1/2 + 3/2) = x^(4/2) = x²</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #5d</div>
+      <div class="q-text">Simplify: (a^(1/3) · b^(1/2))⁶</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= a^(6/3) · b^(6/2) = a² · b³</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #6a</div>
+      <div class="q-text">Evaluate: 4^(1/2) · 8^(1/3)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= √4 · ∛8 = 2 · 2 = 4</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #7a</div>
+      <div class="q-text">Simplify: (16x⁸)^(3/4)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= 16^(3/4) · x⁶ = (⁴√16)³ · x⁶ = 2³x⁶ = 8x⁶</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #8</div>
+      <div class="q-text">Why does (−16)^(1/2) have no real solution but (−8)^(1/3) = −2?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Square root (even root) of a negative has no real answer because squaring any real number gives non-negative result. Cube root (odd root) of a negative is defined: (−2)³ = −8, so ∛(−8) = −2. Even roots of negatives are undefined in the reals.</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #10a</div>
+      <div class="q-text">Convert to exponential form: ⁴√(x³)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= x^(3/4)</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #12</div>
+      <div class="q-text">Is 4^(3/2) = (4^3)^(1/2) = (4^(1/2))^3? Show both give the same answer.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Method 1: (4^3)^(1/2) = 64^(1/2) = 8
+Method 2: (4^(1/2))^3 = 2³ = 8  ✓ Both equal 8. Order doesn't matter.</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #14a</div>
+      <div class="q-text">Evaluate: 25^(1/2) + 125^(1/3)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= √25 + ∛125 = 5 + 5 = 10</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.229 #14d</div>
+      <div class="q-text">Evaluate: (8/27)^(−2/3)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">(8/27)^(−2/3) = (27/8)^(2/3) = (∛(27/8))² = (3/2)² = 9/4</div>
+    </div>
+  </div>
+
+  <div class="hw-section">
+    <h3>§4.4 — p.235 Simplifying Algebraic Expressions</h3>
+    <div class="hw-q">
+      <div class="q-label">p.235 #1a</div>
+      <div class="q-text">Simplify: x⁵ · x⁻³</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">x^(5+(−3)) = x²</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #1d</div>
+      <div class="q-text">Simplify: (3a²b⁻¹)³</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= 27a⁶b⁻³ = 27a⁶/b³</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #2a</div>
+      <div class="q-text">Simplify: (x^(1/2) · x^(1/3))</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= x^(3/6 + 2/6) = x^(5/6)</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #2d</div>
+      <div class="q-text">Simplify: (x^(2/3))^(3/4)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= x^(2/3 · 3/4) = x^(1/2) = √x</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #3</div>
+      <div class="q-text">Simplify: (4x⁻²y³)² / (2x³y⁻¹)³</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Num: 16x⁻⁴y⁶  |  Den: 8x⁹y⁻³
+= (16/8) · x^(−4−9) · y^(6+3) = 2x⁻¹³y⁹ = 2y⁹/x¹³</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #4a</div>
+      <div class="q-text">Simplify: (a^(1/2) · b^(1/3)) / (a^(1/3) · b^(1/4))</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= a^(1/2−1/3) · b^(1/3−1/4)
+= a^(3/6−2/6) · b^(4/12−3/12)
+= a^(1/6) · b^(1/12)</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #4d</div>
+      <div class="q-text">Simplify: (x^(1/2) · y^(−1/3))^6</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= x^(6/2) · y^(−6/3) = x³y⁻² = x³/y²</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #5a</div>
+      <div class="q-text">Simplify and evaluate for a=4: (a^(3/2) · a^(−1/2))</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= a^(3/2−1/2) = a^1 = a
+Eval: a = 4</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #5d</div>
+      <div class="q-text">Simplify (a²b)^(1/2) / (a^(−1)b^(1/4))²</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Num: a · b^(1/2)  |  Den: a⁻² · b^(1/2)
+= a^(1+2) · b^(1/2−1/2) = a³ · b⁰ = a³</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #6a</div>
+      <div class="q-text">Simplify: ∛(x⁶y³)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= (x⁶y³)^(1/3) = x² · y</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #6d</div>
+      <div class="q-text">Simplify: √(x³) · ⁴√(x)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= x^(3/2) · x^(1/4) = x^(6/4 + 1/4) = x^(7/4) = ⁴√(x⁷)</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #9a</div>
+      <div class="q-text">Simplify: (27a⁻³b¹²)^(1/3) / (16a⁻⁸b¹²)^(1/2)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Num: 3a⁻¹b⁴  |  Den: 4a⁻⁴b⁶
+= (3/4) · a³ · b⁻² = 3a³/(4b²)</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.235 #12</div>
+      <div class="q-text">Evaluate (x^(2n+1)·x^(3n−1)) / x^(2n−5) for x=−3, n=2</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Exponent: (2n+1)+(3n−1)−(2n−5) = 3n+5
+n=2: 3(2)+5 = 11
+x=−3: (−3)^11 = −177147</div>
+    </div>
+  </div>
+
+  <div class="hw-section">
+    <h3>§4.5 — p.239 Exponential Properties</h3>
+    <div class="hw-q">
+      <div class="q-label">p.239 #1a</div>
+      <div class="q-text">State whether f(x) = 3ˣ is growth or decay. State domain and range.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">b=3 > 1 → GROWTH
+Domain: {x ∈ ℝ}
+Range: {y ∈ ℝ | y > 0}
+y-intercept: (0,1); asymptote: y=0</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #1c</div>
+      <div class="q-text">State whether f(x) = (1/4)ˣ is growth or decay. State domain and range.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">b = 1/4, 0 < b < 1 → DECAY
+Domain: {x ∈ ℝ}
+Range: {y ∈ ℝ | y > 0}
+y-intercept: (0,1); asymptote: y=0</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #2a</div>
+      <div class="q-text">Identify function type from differences — Table: x=0,1,2,3,4; y=3,6,12,24,48</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">First differences: 3, 6, 12, 24
+Ratio: 6/3=2, 12/6=2, 24/12=2 → constant ratio → EXPONENTIAL (f(x) = 3·2ˣ)</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #2c</div>
+      <div class="q-text">Table: x=0,1,2,3,4; y=1,3,9,19,33. Identify function type.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">First differences: 2, 6, 10, 14
+Second differences: 4, 4, 4 → constant → QUADRATIC</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #3</div>
+      <div class="q-text">For f(x) = 2ˣ, evaluate f(−3), f(0), f(2), f(5)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">f(−3) = 2⁻³ = 1/8
+f(0) = 1
+f(2) = 4
+f(5) = 32</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #4a</div>
+      <div class="q-text">Sketch f(x) = 5ˣ. State domain, range, y-intercept, asymptote.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Growth function (b=5>1), passes through (0,1), (1,5), (−1,0.2)
+Domain: {x ∈ ℝ}; Range: {y>0}; y-int: 1; Asymptote: y=0</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #4c</div>
+      <div class="q-text">Sketch f(x) = (0.3)ˣ. State domain, range, y-intercept, asymptote.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Decay function (b=0.3, 0<b<1), passes through (0,1), (1,0.3)
+Domain: {x ∈ ℝ}; Range: {y>0}; y-int: 1; Asymptote: y=0</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #5a</div>
+      <div class="q-text">Compare f(x)=2ˣ and g(x)=5ˣ. Which grows faster?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">g(x)=5ˣ grows faster because b=5 > b=2. Larger base means steeper growth curve for x>0. Both pass through (0,1).</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #6a</div>
+      <div class="q-text">Write an exponential function with y-intercept 4 and growth factor 3.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">f(x) = 4 · 3ˣ</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #6c</div>
+      <div class="q-text">A function passes through (0,5) and (1,15). Write its equation.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">a = 5 (y-intercept), b = 15/5 = 3 → f(x) = 5 · 3ˣ</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #7–9 (concept)</div>
+      <div class="q-text">State whether y = 4ˣ, y = (1/3)ˣ, y = 1ˣ are exponential functions and why.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">y=4ˣ: YES — b=4>0, b≠1
+y=(1/3)ˣ: YES — b=1/3, 0<b<1, decay
+y=1ˣ: NO — b=1 gives constant function y=1, not exponential</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.239 #10–12</div>
+      <div class="q-text">What base b gives f(2) = 9 for f(x) = bˣ?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">b² = 9 → b = 3 (since b > 0)
+f(x) = 3ˣ</div>
+    </div>
+  </div>
+
+  <div class="hw-section">
+    <h3>§4.6 — p.251 Transformations</h3>
+    <div class="hw-q">
+      <div class="q-label">p.251 #1a</div>
+      <div class="q-text">Describe transformations of f(x) = 3·2ˣ compared to y=2ˣ</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">a=3: vertical stretch by factor 3
+y-intercept becomes (0,3) instead of (0,1)
+Asymptote still y=0; Range: {y>0}</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #1d</div>
+      <div class="q-text">Describe transformations of f(x) = 2^(x+3) compared to y=2ˣ</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">d = −3 (since x−d = x+3 means d=−3): shift LEFT 3 units
+y-intercept: f(0)=2³=8; Asymptote: y=0</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #2a</div>
+      <div class="q-text">Sketch f(x) = 2^x − 3. State domain and range.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">c=−3: shift DOWN 3 units; asymptote y=−3
+y-intercept: f(0)=1−3=−2
+Domain: {x∈ℝ}; Range: {y>−3}</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #2d</div>
+      <div class="q-text">Sketch f(x) = −3(2)^(x−1) + 4. State domain and range.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">a=−3: vertical stretch ×3, reflect x-axis
+d=1: right 1; c=4: up 4; asymptote y=4
+y-intercept: f(0)=−3(2)⁻¹+4=−3/2+4=5/2
+Domain: {x∈ℝ}; Range: {y<4} [reflected, below asymptote]</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #3</div>
+      <div class="q-text">Write equation: base 3, shifted up 2, shifted right 1.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">f(x) = 3^(x−1) + 2; asymptote: y=2</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #4c</div>
+      <div class="q-text">For f(x) = 2·(1/3)^(x+2) − 1, state domain, range, y-intercept, asymptote.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Asymptote: y=−1; a=2>0 so curve above asymptote
+y-intercept: f(0)=2·(1/3)²−1=2/9−1=−7/9
+Domain: {x∈ℝ}; Range: {y>−1}</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #5c</div>
+      <div class="q-text">Graph f(x) = 4^(−2x+6) + 1. Factor exponent first.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Factor: −2(x−3). So k=−2, d=3, c=1
+k=−2: horiz. compression ×(1/2), reflect in y-axis
+d=3: right 3; c=1: up 1; asymptote y=1
+Domain: {x∈ℝ}; Range: {y>1}</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #7</div>
+      <div class="q-text">An exponential function with base 5 is reflected in the x-axis, stretched vertically by 2, shifted left 3 and down 4. Write the equation.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">a=−2 (stretch ×2, reflected); d=−3 (left 3); c=−4 (down 4)
+f(x) = −2 · 5^(x+3) − 4</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #8</div>
+      <div class="q-text">For y = −2·3^(x−1) + 5: asymptote? Range? y-intercept?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Asymptote: y=5; a=−2<0 so curve below asymptote
+Range: {y<5}
+y-intercept: f(0)=−2·3⁻¹+5=−2/3+5=13/3</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #9</div>
+      <div class="q-text">Why does the domain of an exponential function never change with transformations?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">The base bˣ is defined for all real x (horizontal shifts just relabel, reflections flip sign but still cover all reals). No transformation restricts which x-values are valid. Domain always: {x ∈ ℝ}.</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.251 #11</div>
+      <div class="q-text">Given asymptote y=3 and y-intercept (0,5) with base 2 and no reflections, find the equation.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">f(x) = a·2^(kx)+3; at x=0: a+3=5 → a=2
+f(x) = 2·2^x + 3 = 2^(x+1) + 3 (checking: 2^1+3=5 ✓)</div>
+    </div>
+  </div>
+
+  <div class="hw-section">
+    <h3>§4.7 — p.261 Applications</h3>
+    <div class="hw-q">
+      <div class="q-label">p.261 #2</div>
+      <div class="q-text">A bacteria colony starts at 500 and doubles every 3 hours. Write a function and find the population after 24 hours.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">P(t) = 500 · 2^(t/3)
+t=24: P(24) = 500 · 2^8 = 500 · 256 = 128 000 bacteria</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.261 #3</div>
+      <div class="q-text">A radioactive substance has a half-life of 20 years. If 80g remains today, how much was there 60 years ago?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Going back 60 yrs = 3 half-lives; amount doubles each half-life going backward.
+A₀ = 80 · 2³ = 80 · 8 = 640 g</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.261 #4</div>
+      <div class="q-text">A $15 000 car depreciates at 12% per year. Find its value after 5 years.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">V(t) = 15000(1−0.12)^t = 15000(0.88)^t
+V(5) = 15000(0.88)⁵ = 15000(0.5277) ≈ $7 915</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.261 #6</div>
+      <div class="q-text">A town of 12 000 grows at 3.5% per year. When will the population reach 20 000?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">P(t) = 12000(1.035)^t = 20000
+(1.035)^t = 20000/12000 = 5/3
+Try t=14: 1.035^14 ≈ 1.619 (too low)
+t=16: 1.035^16 ≈ 1.734 (too high)
+t≈15: 1.035^15 ≈ 1.675 → 12000×1.675 ≈ 20 100 ≈ 20 000
+Answer: approximately 15 years</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.261 #9</div>
+      <div class="q-text">Iodine-131 has a half-life of 8 days. How much of a 200mg sample remains after 32 days?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">A(t) = 200·(1/2)^(t/8)
+A(32) = 200·(1/2)^4 = 200/16 = 12.5 mg</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.261 #10</div>
+      <div class="q-text">A $24 000 car depreciates at 18% per year. Find value after 30 months.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">V(t) = 24000(0.82)^t  (t in years)
+30 months = 2.5 years
+V(2.5) = 24000(0.82)^2.5
+= 24000 × 0.6087 ≈ $14 609</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.261 #15</div>
+      <div class="q-text">An investment of $5000 earns 6% compounded annually. Write an equation and find its value after 10 years.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">A(t) = 5000(1.06)^t
+A(10) = 5000(1.06)^10 = 5000 × 1.7908 ≈ $8 954</div>
+    </div>
+  </div>
+
+  <div class="hw-section">
+    <h3>§Chapter Review — p.267</h3>
+    <div class="hw-q">
+      <div class="q-label">p.267 #2d</div>
+      <div class="q-text">Evaluate: (−3)⁻⁴</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= 1/(−3)⁴ = 1/81</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #3d</div>
+      <div class="q-text">Evaluate: (2/3)⁻⁴</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= (3/2)⁴ = 81/16</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #4e</div>
+      <div class="q-text">Evaluate: 125^(2/3)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= (∛125)² = 5² = 25</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #4f</div>
+      <div class="q-text">Evaluate: (−27)^(−2/3)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= 1/(−27)^(2/3) = 1/(∛(−27))² = 1/(−3)² = 1/9</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #5f</div>
+      <div class="q-text">Simplify: (x^(1/2) · y^(2/3))^6 / (x^(−1) · y^(1/3))²</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Num: x³ · y⁴  |  Den: x⁻² · y^(2/3)
+= x^(3+2) · y^(4−2/3) = x⁵ · y^(10/3)</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #7f</div>
+      <div class="q-text">Simplify: (16a⁴b⁻²)^(1/2) · (8a⁻³b⁶)^(1/3)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">First: 4a²b⁻¹  |  Second: 2a⁻¹b²
+= 4·2 · a^(2−1) · b^(−1+2) = 8ab</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #8f</div>
+      <div class="q-text">Identify: x=0,1,2,3; y=2,6,18,54. Function type?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Ratios: 6/2=3, 18/6=3, 54/18=3 → constant ratio → EXPONENTIAL
+f(x) = 2·3ˣ</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #9</div>
+      <div class="q-text">Write an equation for: exponential, base 4, reflected x-axis, compressed vertically by 1/2, shifted up 3, left 2.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">a = −1/2 (reflected, compressed), d = −2 (left 2), c = 3 (up 3)
+f(x) = −(1/2)·4^(x+2) + 3</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #10</div>
+      <div class="q-text">For f(x) = 3·2^(−x+4) − 1: state asymptote, domain, range, y-intercept.</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">Factor: −(x−4). k=−1 (reflect y-axis), d=4 (right 4), c=−1 (down 1)
+Asymptote: y=−1; a=3>0 → range {y>−1}
+y-int: f(0)=3·2^4−1=3·16−1=47
+Domain: {x∈ℝ}; Range: {y>−1}</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #11c</div>
+      <div class="q-text">A ball dropped from 4m rebounds to 60% of its height each bounce. Height after 5 bounces?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">h(n) = 4(0.6)^n
+h(5) = 4(0.6)⁵ = 4(0.07776) ≈ 0.311 m</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #11d</div>
+      <div class="q-text">A population of 2500 grows 4% annually. When does it exceed 4000?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">P(t) = 2500(1.04)^t > 4000
+(1.04)^t > 1.6
+t=12: 1.04^12 ≈ 1.601 ≈ 1.6
+Answer: after approximately 12 years</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #12</div>
+      <div class="q-text">Carbon-14 has a half-life of 5730 years. A sample is 30% of original. How old is it?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">A(t) = A₀·(1/2)^(t/5730) = 0.3 A₀
+(1/2)^(t/5730) = 0.3
+t/5730 = log(0.3)/log(0.5) ≈ 1.737
+t ≈ 9950 years</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #13</div>
+      <div class="q-text">Investment doubles in 9 years. What is the annual growth rate?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">2P = P(1+r)^9 → (1+r)^9 = 2
+1+r = 2^(1/9) ≈ 1.0801
+r ≈ 8%</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #14</div>
+      <div class="q-text">Simplify: (x^n · x^(2n+3)) / x^(n−1)</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">= x^(n + 2n+3 − (n−1)) = x^(2n+4) = x^(2(n+2))</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #15</div>
+      <div class="q-text">The number of bacteria triples every 2 hours. Starting with 100, when does the count exceed 10 000?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">B(t) = 100·3^(t/2) > 10000
+3^(t/2) > 100
+t/2 · log3 > 2 → t/2 > 4.19 → t > 8.38 hours
+Answer: after about 8.4 hours (≈ 4.2 doubling periods)</div>
+    </div>
+    <div class="hw-q">
+      <div class="q-label">p.267 #17</div>
+      <div class="q-text">Explain the difference between f(x) = 2^x and f(x) = x². Which grows faster for large x?</div>
+      <button class="show-btn" onclick="toggleSol(this)">Show Solution</button>
+      <div class="solution">f(x)=x² is polynomial (quadratic) — degree fixed, power of x grows polynomially.
+f(x)=2ˣ is exponential — the exponent IS x, so growth accelerates multiplicatively each unit.
+For large x: 2ˣ grows FAR faster than x². At x=10: 2¹⁰=1024 vs 100; at x=20: 1 048 576 vs 400.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================ QUIZ -->
+<div id="panel-quiz" class="panel">
+  <div class="quiz-score" id="quiz-score" style="display:none">
+    <div class="score-num" id="score-num"></div>
+    <div class="score-label">Practice Quiz Score</div>
+    <br>
+    <button class="btn primary" onclick="resetQuiz()">Try Again</button>
+  </div>
+  <div id="quiz-container"></div>
+  <div style="text-align:center;margin-top:16px;display:none" id="submit-btn-wrap">
+    <button class="btn primary" onclick="submitQuiz()" style="font-size:0.95rem;padding:14px 36px">Submit Quiz</button>
+  </div>
+</div>
+
+<!-- ============================================================ CHEAT SHEET -->
+<div id="panel-cheat" class="panel">
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <h3>Exponent Laws</h3>
+      <ul>
+        <li>b⁻ⁿ = <span class="highlight">1/bⁿ</span></li>
+        <li>(a/b)⁻ⁿ = <span class="highlight">(b/a)ⁿ</span></li>
+        <li>b⁰ = <span class="highlight">1</span> (b≠0)</li>
+        <li>bᵐ·bⁿ = <span class="highlight">bᵐ⁺ⁿ</span></li>
+        <li>bᵐ÷bⁿ = <span class="highlight">bᵐ⁻ⁿ</span></li>
+        <li>(bᵐ)ⁿ = <span class="highlight">bᵐⁿ</span></li>
+        <li>(ab)ⁿ = <span class="highlight">aⁿbⁿ</span></li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h3>Rational Exponents</h3>
+      <ul>
+        <li>b^(1/n) = <span class="highlight2">ⁿ√b</span></li>
+        <li>b^(m/n) = <span class="highlight2">ⁿ√(bᵐ) = (ⁿ√b)ᵐ</span></li>
+        <li>Even root of negative → <span class="highlight3">no real solution</span></li>
+        <li>Odd root of negative → <span class="highlight2">negative real</span></li>
+        <li>b^(−m/n) = <span class="highlight">1/b^(m/n)</span></li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h3>f(x) = bˣ Properties</h3>
+      <ul>
+        <li>b &gt; 1 → <span class="highlight2">growth ↑</span></li>
+        <li>0 &lt; b &lt; 1 → <span class="highlight3">decay ↓</span></li>
+        <li>Domain: <span class="highlight">{x ∈ ℝ}</span></li>
+        <li>Range: <span class="highlight">{y &gt; 0}</span></li>
+        <li>y-intercept: <span class="highlight">(0, 1)</span></li>
+        <li>Asymptote: <span class="highlight">y = 0</span></li>
+        <li>b=1 → NOT exponential</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h3>Transformations g(x) = a·b^[k(x−d)] + c</h3>
+      <ul>
+        <li><span class="highlight">a</span>: vert. stretch/compress (|a|); a&lt;0 → x-axis reflection</li>
+        <li><span class="highlight">k</span>: horiz. compress/stretch; k&lt;0 → y-axis reflection</li>
+        <li><span class="highlight">d</span>: horizontal shift (right if d&gt;0)</li>
+        <li><span class="highlight">c</span>: vertical shift; asymptote = y=c</li>
+        <li>Domain always: {x∈ℝ}</li>
+        <li>Range: y&gt;c if a&gt;0; y&lt;c if a&lt;0</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h3>Growth/Decay Model f(x) = abˣ</h3>
+      <ul>
+        <li><span class="highlight">a</span> = initial amount</li>
+        <li><span class="highlight">b</span> = growth/decay factor</li>
+        <li>Growth: b = <span class="highlight2">1 + rate</span></li>
+        <li>Decay: b = <span class="highlight3">1 − rate</span></li>
+        <li>Half-life: A₀·(1/2)^(t/h)</li>
+        <li>Doubling: A₀·2^(t/d)</li>
+        <li>x = number of periods</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h3>Identifying Function Type (Differences)</h3>
+      <ul>
+        <li><span class="highlight">Linear</span>: constant 1st differences</li>
+        <li><span class="highlight2">Quadratic</span>: constant 2nd differences</li>
+        <li><span class="highlight3">Exponential</span>: constant RATIO of 1st differences</li>
+        <li>Check: divide consecutive Δy values</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h3>Key Values to Know</h3>
+      <ul>
+        <li>2ˣ: 1,2,4,8,16,32,64,128,256</li>
+        <li>3ˣ: 1,3,9,27,81,243</li>
+        <li>4ˣ: 1,4,16,64,256</li>
+        <li>5ˣ: 1,5,25,125,625</li>
+        <li>∛8=2, ∛27=3, ∛64=4, ∛125=5</li>
+        <li>⁴√16=2, ⁴√81=3, ⁴√256=4</li>
+        <li>⁵√32=2, ⁵√243=3</li>
+      </ul>
+    </div>
+    <div class="cheat-card">
+      <h3>Common Mistakes ⚠</h3>
+      <ul>
+        <li>−3⁻⁴ ≠ (−3)⁻⁴ → neg. sign is OUTSIDE</li>
+        <li>Factor exponent before reading k,d: 2x+4 = 2(x+2)</li>
+        <li>Range changes with transformations, domain NEVER does</li>
+        <li>(1/2)^n → decay even with positive n</li>
+        <li>b=1 is NOT exponential</li>
+        <li>Even roots of negatives → no real answer</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== TAB SWITCHING =====
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if(id === 'quiz') initQuiz();
+}
+
+// ===== COLLAPSIBLE =====
+function toggleSol(btn) {
+  const sol = btn.nextElementSibling;
+  sol.classList.toggle('show');
+  btn.textContent = sol.classList.contains('show') ? 'Hide Solution' : 'Show Solution';
+}
+
+// ===== FLASHCARDS DATA =====
+const CARDS = [
+  // 4.2
+  {topic:'4.2 Integer Exponents', q:'What is b⁻ⁿ equal to?', a:'b⁻ⁿ = 1/bⁿ\n(b ≠ 0)\nNegative exponent → reciprocal with positive exponent'},
+  {topic:'4.2 Integer Exponents', q:'What is (a/b)⁻ⁿ equal to?', a:'(a/b)⁻ⁿ = (b/a)ⁿ\nFlip the fraction, make exponent positive'},
+  {topic:'4.2 Integer Exponents', q:'What is b⁰ equal to?', a:'b⁰ = 1  for any b ≠ 0\nProof: bⁿ/bⁿ = b⁰ and also = 1'},
+  {topic:'4.2 Integer Exponents', q:'What is the product rule for same base?', a:'bᵐ · bⁿ = bᵐ⁺ⁿ\nMultiplying → ADD exponents'},
+  {topic:'4.2 Integer Exponents', q:'What is the quotient rule for same base?', a:'bᵐ ÷ bⁿ = bᵐ⁻ⁿ\nDividing → SUBTRACT exponents'},
+  {topic:'4.2 Integer Exponents', q:'What is the power-of-power rule?', a:'(bᵐ)ⁿ = bᵐⁿ\nRaise to another power → MULTIPLY exponents'},
+  {topic:'4.2 Integer Exponents', q:'Evaluate 5⁻³', a:'5⁻³ = 1/5³ = 1/125'},
+  {topic:'4.2 Integer Exponents', q:'Evaluate (−4)⁻²', a:'(−4)⁻² = 1/(−4)² = 1/16\n[negative squared = positive]'},
+  {topic:'4.2 Integer Exponents', q:'Evaluate −3⁻⁴', a:'−3⁻⁴ = −(1/3⁴) = −1/81\n[neg. sign stays OUTSIDE]'},
+  {topic:'4.2 Integer Exponents', q:'Evaluate (2/3)⁻³', a:'(2/3)⁻³ = (3/2)³ = 27/8'},
+  // 4.3
+  {topic:'4.3 Rational Exponents', q:'What does b^(1/n) equal in radical form?', a:'b^(1/n) = ⁿ√b\n(the nth root of b)'},
+  {topic:'4.3 Rational Exponents', q:'What does b^(m/n) equal in radical form?', a:'b^(m/n) = ⁿ√(bᵐ) = (ⁿ√b)ᵐ\nBoth methods give the same answer'},
+  {topic:'4.3 Rational Exponents', q:'Can you take an even root of a negative number?', a:'NO — even roots of negatives have no real solution.\nOdd roots of negatives ARE real (and negative).'},
+  {topic:'4.3 Rational Exponents', q:'Evaluate 49^(−1/2)', a:'49^(−1/2) = 1/√49 = 1/7'},
+  {topic:'4.3 Rational Exponents', q:'Evaluate (−8)^(1/3)', a:'(−8)^(1/3) = ∛(−8) = −2\n[odd root → negative is OK]'},
+  {topic:'4.3 Rational Exponents', q:'Evaluate 10000^(1/4)', a:'10000^(1/4) = ⁴√10000 = 10\n[since 10⁴ = 10000]'},
+  {topic:'4.3 Rational Exponents', q:'Evaluate 27^(2/3)', a:'27^(2/3) = (∛27)² = 3² = 9'},
+  {topic:'4.3 Rational Exponents', q:'Evaluate (−27)^(4/3)', a:'(∛(−27))⁴ = (−3)⁴ = 81'},
+  {topic:'4.3 Rational Exponents', q:'Evaluate 16^(−0.75)', a:'16^(−3/4) = 1/(⁴√16)³ = 1/2³ = 1/8'},
+  {topic:'4.3 Rational Exponents', q:'Evaluate (8/27)^(2/3)', a:'(∛(8/27))² = (2/3)² = 4/9'},
+  {topic:'4.3 Rational Exponents', q:'Evaluate 81^(−3/4)', a:'1/(⁴√81)³ = 1/3³ = 1/27'},
+  {topic:'4.3 Rational Exponents', q:'Evaluate 32^(2/5)', a:'32^(2/5) = (⁵√32)² = 2² = 4'},
+  // 4.4
+  {topic:'4.4 Algebraic Expressions', q:'Simplify (2x⁻³y²)³ / (x³y⁻⁴)²', a:'Num: 8x⁻⁹y⁶  |  Den: x⁶y⁻⁸\n= 8x⁻¹⁵y¹⁴ = 8y¹⁴/x¹⁵'},
+  {topic:'4.4 Algebraic Expressions', q:'Simplify (a^(1/2) · b^(1/3))^6', a:'= a³b² (multiply exponents by 6)'},
+  {topic:'4.4 Algebraic Expressions', q:'What is the strategy for variable exponent expressions?', a:'Combine like bases using product/quotient rules\nSimplify BEFORE substituting numbers'},
+  {topic:'4.4 Algebraic Expressions', q:'Simplify ⁵√x⁸ / √x³ (as one power)', a:'= x^(8/5) ÷ x^(3/2) = x^(16/10 − 15/10) = x^(1/10)'},
+  {topic:'4.4 Algebraic Expressions', q:'Simplify (x^(2n+1) · x^(3n−1)) / x^(2n−5)', a:'Add top exponents: 5n\nSubtract bottom: −(2n−5)\nResult: x^(3n+5)'},
+  // 4.5
+  {topic:'4.5 Exponential Properties', q:'How do you identify an exponential function from a table?', a:'Calculate first differences → they should multiply by a CONSTANT RATIO\n(not add a constant — that would be linear or quadratic)'},
+  {topic:'4.5 Exponential Properties', q:'State the domain and range of f(x) = bˣ', a:'Domain: {x ∈ ℝ}\nRange: {y ∈ ℝ | y > 0}\nAlways positive, never touches x-axis'},
+  {topic:'4.5 Exponential Properties', q:'What is the y-intercept and asymptote of f(x) = bˣ?', a:'y-intercept: (0, 1)  [since b⁰ = 1]\nHorizontal asymptote: y = 0'},
+  {topic:'4.5 Exponential Properties', q:'What makes a function exponential growth vs decay?', a:'b > 1 → GROWTH (curve rises)\n0 < b < 1 → DECAY (curve falls)\nb must be positive and ≠ 1'},
+  {topic:'4.5 Exponential Properties', q:'For quadratic functions, what is constant in a differences table?', a:'SECOND differences are constant\n(First differences increase/decrease by a constant AMOUNT)'},
+  // 4.6
+  {topic:'4.6 Transformations', q:'In g(x) = a·b^[k(x−d)] + c, what does c do?', a:'c shifts the graph VERTICALLY\nc > 0 → UP; c < 0 → DOWN\nc also sets the horizontal asymptote: y = c'},
+  {topic:'4.6 Transformations', q:'In g(x) = a·b^[k(x−d)] + c, what does a do?', a:'|a| > 1 → vertical STRETCH\n0 < |a| < 1 → vertical COMPRESSION\na < 0 → reflect in the X-AXIS'},
+  {topic:'4.6 Transformations', q:'In g(x) = a·b^[k(x−d)] + c, what does k do?', a:'|k| > 1 → horizontal COMPRESSION by 1/|k|\n0 < |k| < 1 → horizontal STRETCH\nk < 0 → reflect in the Y-AXIS'},
+  {topic:'4.6 Transformations', q:'In g(x) = a·b^[k(x−d)] + c, what does d do?', a:'d > 0 → shift RIGHT\nd < 0 → shift LEFT\n[Note: it appears as (x − d) so factor out first!]'},
+  {topic:'4.6 Transformations', q:'State the range of g(x) = −3·2^x + 5', a:'a = −3 < 0 → curve below asymptote\nAsymptote: y = 5\nRange: {y ∈ ℝ | y < 5}'},
+  {topic:'4.6 Transformations', q:'Does domain change with transformations?', a:'NO! Domain is ALWAYS {x ∈ ℝ} for exponential functions.\nOnly RANGE changes.'},
+  {topic:'4.6 Transformations', q:'How do you handle f(x) = 2^(3x+6) for transformations?', a:'Factor the exponent: 3x+6 = 3(x+2)\nSo k=3 (horiz. compression), d=−2 (left 2)'},
+  {topic:'4.6 Transformations', q:'Find y-intercept of f(x) = 3·2^(x−2) + 1', a:'f(0) = 3·2^(0−2) + 1 = 3·(1/4) + 1 = 3/4 + 1 = 7/4'},
+  // 4.7
+  {topic:'4.7 Applications', q:'Write the general exponential growth/decay model', a:'f(x) = a · bˣ\na = initial; b = growth/decay factor; x = periods\nGrowth: b = 1 + rate; Decay: b = 1 − rate'},
+  {topic:'4.7 Applications', q:'Write the half-life formula', a:'A(t) = A₀ · (1/2)^(t/h)\nA₀ = initial, h = half-life period, t = time'},
+  {topic:'4.7 Applications', q:'A car worth $24 000 depreciates 18%/yr. Formula?', a:'V(t) = 24000(0.82)^t\nb = 1 − 0.18 = 0.82'},
+  {topic:'4.7 Applications', q:'100g, half-life 20 years. Amount after 80 years?', a:'t = 80, h = 20 → 80/20 = 4 half-lives\n= 100·(1/2)⁴ = 100/16 = 6.25g'},
+  {topic:'4.7 Applications', q:'Investment grows 6%/year. Doubling formula?', a:'A(t) = P(1.06)^t\nDouble when (1.06)^t = 2 → t ≈ 11.9 years (Rule of 72: 72/6=12)'},
+  {topic:'4.7 Applications', q:'Bacteria triples every 4 hours. Start 200. After 12 hours?', a:'t/period = 12/4 = 3 periods\nB = 200·3³ = 200·27 = 5400'},
+];
+
+let filteredCards = [...CARDS];
+let currentCard = 0;
+let isFlipped = false;
+
+function initFlashcards() {
+  updateCard();
+}
+
+function filterFC(topic, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filteredCards = topic === 'all' ? [...CARDS] : CARDS.filter(c => c.topic.startsWith(topic));
+  currentCard = 0;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  updateCard();
+}
+
+function updateCard() {
+  if(!filteredCards.length) return;
+  const c = filteredCards[currentCard];
+  document.getElementById('fc-topic').textContent = c.topic;
+  document.getElementById('fc-topic-b').textContent = c.topic;
+  document.getElementById('fc-question').textContent = c.q;
+  document.getElementById('fc-answer').textContent = c.a;
+  document.getElementById('fc-cur').textContent = currentCard + 1;
+  document.getElementById('fc-total').textContent = filteredCards.length;
+  const pct = ((currentCard+1)/filteredCards.length)*100;
+  document.getElementById('fc-progress').style.width = pct + '%';
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+}
+
+function nextCard() {
+  currentCard = (currentCard + 1) % filteredCards.length;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  updateCard();
+}
+
+function prevCard() {
+  currentCard = (currentCard - 1 + filteredCards.length) % filteredCards.length;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  updateCard();
+}
+
+function shuffleCards() {
+  for(let i = filteredCards.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [filteredCards[i],filteredCards[j]] = [filteredCards[j],filteredCards[i]];
+  }
+  currentCard = 0;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  updateCard();
+}
+
+initFlashcards();
+
+// ===== QUIZ =====
+const QUESTIONS = [
+  {q:'Evaluate 3⁻⁴', opts:['1/81','−81','1/12','−1/81'], ans:0, exp:'3⁻⁴ = 1/3⁴ = 1/81. Negative exponent = reciprocal with positive exponent.'},
+  {q:'Evaluate (−2)⁻³', opts:['−1/8','1/8','−8','8'], ans:0, exp:'(−2)⁻³ = 1/(−2)³ = 1/(−8) = −1/8'},
+  {q:'Evaluate (3/4)⁻²', opts:['9/16','16/9','6/8','8/6'], ans:1, exp:'(3/4)⁻² = (4/3)² = 16/9. Flip the fraction then apply positive exponent.'},
+  {q:'What is b⁰ for any b ≠ 0?', opts:['0','b','1','Undefined'], ans:2, exp:'Any nonzero base raised to 0 equals 1. Proven by quotient rule: bⁿ/bⁿ = b⁰ = 1.'},
+  {q:'Simplify: x⁵ · x⁻³', opts:['x²','x⁸','x⁻¹⁵','1/x²'], ans:0, exp:'Product rule: add exponents. 5+(−3)=2. Answer: x²'},
+  {q:'Evaluate 64^(1/3)', opts:['8','4','16','3'], ans:1, exp:'64^(1/3) = ∛64 = 4, since 4³=64'},
+  {q:'Evaluate 27^(2/3)', opts:['18','3','9','6'], ans:2, exp:'27^(2/3) = (∛27)² = 3² = 9'},
+  {q:'Evaluate 16^(−3/4)', opts:['1/8','8','−8','−1/8'], ans:0, exp:'16^(3/4) = (⁴√16)³ = 2³=8; with negative: 1/8'},
+  {q:'Which has no real solution?', opts:['(−8)^(1/3)','(−27)^(1/3)','(−4)^(1/2)','(−32)^(1/5)'], ans:2, exp:'Even roots (like square root) of negative numbers have no real solution. Odd roots are fine.'},
+  {q:'Simplify: (2x⁻³y²)³', opts:['8x⁻⁹y⁶','6x⁻⁹y⁶','8x⁻⁶y⁵','2x⁻⁹y⁶'], ans:0, exp:'Apply exponent to each: 2³=8, x⁻³×3=x⁻⁹, y²×3=y⁶ → 8x⁻⁹y⁶'},
+  {q:'For f(x) = bˣ, the y-intercept is always:', opts:['(0,0)','(1,0)','(0,b)','(0,1)'], ans:3, exp:'f(0) = b⁰ = 1 for any valid base. y-intercept is always (0,1).'},
+  {q:'What is the horizontal asymptote of f(x) = 2ˣ?', opts:['x=0','y=1','y=0','x=1'], ans:2, exp:'The x-axis (y=0) is the asymptote. The function approaches but never reaches 0 as x→−∞'},
+  {q:'f(x) = (1/3)ˣ represents:', opts:['Linear growth','Exponential growth','Exponential decay','Quadratic decay'], ans:2, exp:'Since 0 < b = 1/3 < 1, this is exponential decay. The function decreases as x increases.'},
+  {q:'Identify the function type: first differences are 3, 9, 27, 81', opts:['Linear','Quadratic','Exponential','Constant'], ans:2, exp:'The ratio of consecutive differences is 3 (constant). Exponential functions have a constant RATIO of first differences.'},
+  {q:'In g(x) = a·bˣ + c, the horizontal asymptote is:', opts:['y=a','y=b','y=c','y=0'], ans:2, exp:'The vertical shift c determines the asymptote. The curve approaches y=c as x→±∞'},
+  {q:'What does a negative value of a do in g(x) = a·2^x?', opts:['Shifts down','Stretches horizontally','Reflects in x-axis','Reflects in y-axis'], ans:2, exp:'Negative a flips the function over the x-axis (reflection).'},
+  {q:'For f(x) = 3·2^(x−4) + 1, the asymptote is:', opts:['y=3','y=4','y=1','y=0'], ans:2, exp:'c=1, so asymptote is y=1. The +1 at the end determines the asymptote.'},
+  {q:'Factor 2x+6 to identify transformations:', opts:['2(x+3): k=2,d=−3','2(x+3): k=2,d=3','2(x−3): k=2,d=3','Cannot be factored'], ans:0, exp:'2x+6=2(x+3); in form k(x−d) this means k=2, d=−3 (shift left 3, compress by 1/2)'},
+  {q:'Domain of f(x) = −3·5^(2x−1) + 4 is:', opts:['{x>4}','{x∈ℝ}','{x>0}','{x>−1/2}'], ans:1, exp:'Domain of exponential functions is ALWAYS {x∈ℝ}. Transformations never restrict domain.'},
+  {q:'Range of f(x) = −2·3^x + 5 is:', opts:['{y>5}','{y<5}','{y>−2}','{y∈ℝ}'], ans:1, exp:'a=−2<0 so reflected below asymptote. c=5, asymptote y=5. Range: {y<5}'},
+  {q:'A car worth $20 000 depreciates 15% per year. The equation is:', opts:['V=20000(1.15)^t','V=20000(0.85)^t','V=20000(0.15)^t','V=20000−15t'], ans:1, exp:'Decay: b=1−0.15=0.85. V(t)=20000(0.85)^t'},
+  {q:'200g, half-life 10 years. Amount after 30 years:', opts:['50g','25g','100g','12.5g'], ans:1, exp:'30/10=3 half-lives: 200→100→50→25g'},
+  {q:'Bacteria: start 500, double every 6 hours. After 24 hours:', opts:['8000','4000','2000','16000'], ans:0, exp:'24/6=4 doubling periods: 500·2⁴=500·16=8000'},
+  {q:'$10 000 invested at 5% annual growth. After 1 year:', opts:['$10 500','$10 050','$15 000','$10 005'], ans:0, exp:'A=10000(1.05)¹=10000·1.05=$10 500'},
+  {q:'Evaluate (−32)^(3/5)', opts:['8','−8','Not real','−4'], ans:1, exp:'⁵√(−32)=−2 (odd root OK); (−2)³=−8'},
+  {q:'Simplify (a^(1/3) · b^(1/2))^6', opts:['a²b³','ab³','a²b','a³b²'], ans:0, exp:'Multiply exponents: a^(6/3)·b^(6/2) = a²b³'},
+  {q:'Which value of b makes f(x)=bˣ a growth function?', opts:['b=−2','b=0.5','b=1','b=3'], ans:3, exp:'Growth requires b>1. b=3>1 ✓. b=0.5 is decay. b=1 not exponential. b=−2 invalid base.'},
+  {q:'Simplify (27a⁻³b¹²)^(1/3) / (16a⁻⁸b¹²)^(1/2)', opts:['3a³/(4b²)','3/(4a³b²)','3a³b²/4','4a³/(3b²)'], ans:0, exp:'Num:3a⁻¹b⁴  Den:4a⁻⁴b⁶ → (3/4)·a³·b⁻² = 3a³/(4b²)'},
+  {q:'What is the range of f(x) = 2·3^(x+1) − 5?', opts:['{y>5}','{y>−5}','{y<−5}','{y∈ℝ}'], ans:1, exp:'a=2>0, asymptote y=−5 (c=−5). Curve above asymptote. Range:{y>−5}'},
+  {q:'A function table shows second differences all equal to 4. What type is it?', opts:['Linear','Exponential','Quadratic','Absolute value'], ans:2, exp:'Constant second differences → Quadratic. Constant first differences → Linear. Constant ratio of first differences → Exponential.'},
+];
+
+let quizState = [];
+let quizDone = false;
+
+function initQuiz() {
+  if(quizState.length > 0) return;
+  quizDone = false;
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  document.getElementById('quiz-score').style.display = 'none';
+  document.getElementById('submit-btn-wrap').style.display = 'block';
+  quizState = QUESTIONS.map(() => ({answered: false, correct: false, chosen: -1}));
+  QUESTIONS.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = 'qq'+i;
+    const optsHtml = q.opts.map((o,j) => `<button class="quiz-opt" data-q="${i}" data-opt="${j}" onclick="selectOpt(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('');
+    div.innerHTML = `
+      <div class="q-num">Question ${i+1} of ${QUESTIONS.length} &nbsp;·&nbsp; ${q.q.includes('Eval')||q.q.includes('Simplify') ? '🔢 Calculation' : '💡 Concept'}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="quiz-options">${optsHtml}</div>
+      <div class="quiz-explanation" id="qexp${i}">${q.exp}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function selectOpt(qi, opt) {
+  if(quizState[qi].answered) return;
+  quizState[qi].answered = true;
+  quizState[qi].chosen = opt;
+  quizState[qi].correct = opt === QUESTIONS[qi].ans;
+  const qq = document.getElementById('qq'+qi);
+  qq.querySelectorAll('.quiz-opt').forEach((btn, j) => {
+    btn.disabled = true;
+    if(j === QUESTIONS[qi].ans) btn.classList.add('correct');
+    else if(j === opt) btn.classList.add('wrong');
+  });
+  document.getElementById('qexp'+qi).classList.add('show');
+}
+
+function submitQuiz() {
+  const total = QUESTIONS.length;
+  const correct = quizState.filter(s => s.correct).length;
+  // Answer any unanswered
+  QUESTIONS.forEach((q,i) => { if(!quizState[i].answered) selectOpt(i, -1); });
+  const correct2 = quizState.filter(s => s.correct).length;
+  document.getElementById('score-num').textContent = `${correct2}/${total}`;
+  document.getElementById('quiz-score').style.display = 'block';
+  document.getElementById('submit-btn-wrap').style.display = 'none';
+  document.getElementById('quiz-score').scrollIntoView({behavior:'smooth'});
+  quizDone = true;
+}
+
+function resetQuiz() {
+  quizState = [];
+  initQuiz();
+  document.getElementById('quiz-score').style.display = 'none';
+  document.getElementById('submit-btn-wrap').style.display = 'block';
+}
+</script>
+</body>
+</html>
